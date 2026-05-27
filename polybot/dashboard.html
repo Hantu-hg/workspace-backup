@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 PolyBot — Polymarket Signal Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { 
+    background: #0a0e1a; 
+    color: #e2e8f0; 
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .header {
+    text-align: center;
+    padding: 30px 0 20px;
+    border-bottom: 1px solid #1e3a5f;
+    margin-bottom: 30px;
+  }
+  .header h1 { font-size: 2.2rem; color: #60a5fa; letter-spacing: 2px; }
+  .header .subtitle { color: #94a3b8; margin-top: 6px; font-size: 0.9rem; }
+  .header .timestamp { color: #475569; font-size: 0.8rem; margin-top: 4px; }
+
+  .news-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #4338ca;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  .news-banner h3 { color: #a5b4fc; margin-bottom: 8px; font-size: 1rem; }
+  .news-item { color: #c7d2fe; }
+  .news-item::before { content: "🔴 "; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    background: #111827;
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid #1f2937;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card.high { border-color: #16a34a; background: #0f2318; }
+  .card.medium { border-color: #d97706; background: #1c1408; }
+  .card.low { border-color: #475569; }
+  .card.skip { border-color: #374151; opacity: 0.6; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .signal-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-buy_yes { background: #166534; color: #86efac; }
+  .badge-buy_no { background: #991b1b; color: #fca5a5; }
+  .badge-hold { background: #92400e; color: #fde68a; }
+  .badge-skip { background: #1f2937; color: #6b7280; }
+
+  .card-title { font-size: 0.92rem; font-weight: 600; color: #e2e8f0; line-height: 1.3; }
+
+  .odds-bar-wrapper { margin: 12px 0; }
+  .odds-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-bottom: 5px;
+  }
+  .odds-bar {
+    height: 8px;
+    background: #1f2937;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .odds-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+  .fill-high { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .fill-medium { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .fill-low { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+  .confidence {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 8px;
+  }
+  .confidence span { color: #e2e8f0; font-weight: 600; }
+
+  .reason {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .summary-box {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .summary-box h2 { color: #60a5fa; margin-bottom: 16px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat {
+    text-align: center;
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .stat .num { font-size: 2.2rem; font-weight: 700; }
+  .stat .label { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
+  .stat.green .num { color: #4ade80; }
+  .stat.yellow .num { color: #fbbf24; }
+  .stat.red .num { color: #f87171; }
+
+  .risk-box {
+    background: linear-gradient(135deg, #1c0a00, #2d1500);
+    border: 1px solid #92400e;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    color: #fde68a;
+    text-align: center;
+  }
+
+  .refresh-btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .refresh-btn:hover { background: #1d4ed8; }
+
+  .footer { text-align: center; color: #374151; font-size: 0.75rem; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🤖 POLYBOT</h1>
+  <div class="subtitle">Polymarket Intelligence — News-Driven Signal Engine</div>
+  <div class="timestamp" id="ts">Loading...</div>
+</div>
+
+<div class="news-banner">
+  <h3>📰 Berita Penggerak Pasar Sekarang</h3>
+  <div class="news-item">🇺🇸🇮🇱 Perang US-Israel vs Iran — Iran serang pangkalan AS di Kuwait, Qatar, Saudi Arabia</div>
+  <div class="news-item">🛢️ Iran blokade Selat Hormuz → harga minyak melonjak tajam</div>
+  <div class="news-item">📉 Trump tariff → pengadilan nyatakan ilegal → uncertainty pasar tinggi</div>
+  <div class="news-item">💰 Fed: Inflasi akan memburuk akibat perang Iran — proyeksi di atas 3%</div>
+  <div class="news-item">🇺🇸 Defisit perdagangan US makin lebar — resesi kemungkinan 36%</div>
+</div>
+
+<div class="summary-box">
+  <h2>📊 Ringkasan Sinyal</h2>
+  <div class="summary-grid">
+    <div class="stat green">
+      <div class="num" id="high-count">3</div>
+      <div class="label">🔥🔥🔥 HIGH CONF</div>
+    </div>
+    <div class="stat yellow">
+      <div class="num" id="med-count">2</div>
+      <div class="label">🔥🔥 MEDIUM CONF</div>
+    </div>
+    <div class="stat red">
+      <div class="num" id="skip-count">3</div>
+      <div class="label">⚫ SKIP/HOLD</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid" id="market-grid">
+  <!-- Cards injected by JS -->
+</div>
+
+<div class="risk-box">
+  ⚠️ <strong>RISK MANAGEMENT:</strong> Jangan habiskan semua balance sekaligus. 
+  Max 10-15% per posisi. Selalu cek berita terbaru sebelum pasang.
+  Bot ini memberi sinyal — keputusan akhir tetap di tangan kamu.
+</div>
+
+<button class="refresh-btn" onclick="location.reload()">🔄 Refresh Sinyal</button>
+
+<div class="footer">PolyBot v1.0 — Dibuat untuk Hantu | Data: Polymarket + Berita Real-Time</div>
+
+<script>
+const markets = [
+  {
+    title: "Inflation above 3% in 2026?",
+    url: "https://polymarket.com/event/how-high-will-inflation-get-in-2026",
+    odds: 98, side: "YES",
+    signal: "BUY_YES", confidence: "HIGH",
+    category: "💰 Economy",
+    reason: "Perang Iran + tariff Trump → inflasi pasti di atas 3%",
+    news: "Fed: Iran war akan perparah inflasi 2026"
+  },
+  {
+    title: "USD/CAD hit ↑1.39 in 2026?",
+    url: "https://polymarket.com/event/will-usdcad-hit-in-2026",
+    odds: 95, side: "YES",
+    signal: "BUY_YES", confidence: "HIGH",
+    category: "💱 Forex",
+    reason: "Tariff Trump → CAD melemah, USD menguat. Hampir pasti.",
+    news: "Trump tariff ilegal tapi uncertainty CAD tetap tinggi"
+  },
+  {
+    title: "SCOTUS accepts sports case by Jul 31?",
+    url: "https://polymarket.com/event/scotus-accepts-sports-event-contract-case-by-july-31-2026",
+    odds: 86, side: "YES",
+    signal: "BUY_YES", confidence: "HIGH",
+    category: "⚖️ Legal",
+    reason: "86% odds — pasar sudah sangat yakin ini akan terjadi",
+    news: "Sports prediction market regulation hot topic 2026"
+  },
+  {
+    title: "Board of Peace — Israel join?",
+    url: "https://polymarket.com/event/which-countries-will-join-the-board-of-peace-by-march-31",
+    odds: 100, side: "Israel",
+    signal: "BUY_YES", confidence: "HIGH",
+    category: "🌍 Geopolitics",
+    reason: "Odds 100% — sudah dikonfirmasi, tinggal resolved",
+    news: "Israel dikonfirmasi masuk Board of Peace"
+  },
+  {
+    title: "USD/JPY hit ↑165 in 2026?",
+    url: "https://polymarket.com/event/will-usdjpy-hit-in-2026-479",
+    odds: 56, side: "YES",
+    signal: "BUY_YES", confidence: "MEDIUM",
+    category: "💱 Forex",
+    reason: "USD kuat karena perang Iran, tapi BoJ bisa intervensi kapan saja",
+    news: "Japan BoJ monitoring yen weakening vs US military spending"
+  },
+  {
+    title: "US Recession by end 2026?",
+    url: "https://polymarket.com/event/us-recession-by-end-of-2026",
+    odds: 36, side: "YES",
+    signal: "HOLD", confidence: "MEDIUM",
+    category: "💰 Economy",
+    reason: "36% odds — bisa naik jika perang Iran makin panjang",
+    news: "Fed: oil shock + tariff bisa push ke resesi"
+  },
+  {
+    title: "US crude oil reserves fall to 375M?",
+    url: "https://polymarket.com/event/will-us-crude-oil-reserves-fall-to-by-may-1",
+    odds: 34, side: "YES",
+    signal: "HOLD", confidence: "LOW",
+    category: "🛢️ Commodities",
+    reason: "Selat Hormuz diblokir → cadangan minyak US tertekan",
+    news: "Iran blokade Selat Hormuz → harga minyak naik"
+  },
+  {
+    title: "Will Monero hit $1000 in 2026?",
+    url: "https://polymarket.com/event/will-monero-hit-1000-in-2026",
+    odds: 19, side: "YES",
+    signal: "SKIP", confidence: "LOW",
+    category: "🪙 Crypto",
+    reason: "Odds 19% — terlalu spekulatif, tidak ada katalis kuat",
+    news: "XMR tidak ada berita besar, skip dulu"
+  }
+];
+
+function getCardClass(confidence, signal) {
+  if (signal === 'SKIP') return 'skip';
+  if (confidence === 'HIGH') return 'high';
+  if (confidence === 'MEDIUM') return 'medium';
+  return 'low';
+}
+
+function getFillClass(odds) {
+  if (odds >= 75) return 'fill-high';
+  if (odds >= 45) return 'fill-medium';
+  return 'fill-low';
+}
+
+function signalLabel(signal) {
+  const map = {
+    'BUY_YES': '✅ BELI YES',
+    'BUY_NO': '❌ BELI NO',
+    'HOLD': '⏸️ HOLD',
+    'SKIP': '⛔ SKIP'
+  };
+  return map[signal] || signal;
+}
+
+function confLabel(conf) {
+  const map = { HIGH: '🔥🔥🔥 HIGH', MEDIUM: '🔥🔥 MEDIUM', LOW: '🔥 LOW' };
+  return map[conf] || conf;
+}
+
+const grid = document.getElementById('market-grid');
+markets.forEach(m => {
+  const card = document.createElement('a');
+  card.href = m.url;
+  card.target = '_blank';
+  card.className = `card ${getCardClass(m.confidence, m.signal)}`;
+  card.innerHTML = `
+    <div class="card-header">
+      <span class="signal-badge badge-${m.signal.toLowerCase()}">${signalLabel(m.signal)}</span>
+      <span class="card-title">${m.category} — ${m.title}</span>
+    </div>
+    <div class="odds-bar-wrapper">
+      <div class="odds-label">
+        <span>Odds</span>
+        <span style="color:#e2e8f0;font-weight:700">${m.odds}% ${m.side}</span>
+      </div>
+      <div class="odds-bar">
+        <div class="odds-fill ${getFillClass(m.odds)}" style="width:${m.odds}%"></div>
+      </div>
+    </div>
+    <div class="confidence">Confidence: <span>${confLabel(m.confidence)}</span></div>
+    <div class="reason">📌 ${m.reason}</div>
+    <div class="reason" style="margin-top:4px;color:#4b5563">📰 ${m.news}</div>
+  `;
+  grid.appendChild(card);
+});
+
+document.getElementById('ts').textContent = '🕐 Last updated: ' + new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB';
+</script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+{
+  "scanCount": 17,
+  "scannedAt": "2026-03-29T06:49:49.285Z",
+  "signals": [
+    {
+      "id": "usd-cad",
+      "title": "USD/CAD hit ↑1.39 in 2026?",
+      "url": "https://polymarket.com/event/will-usdcad-hit-in-2026",
+      "baseOdds": 95,
+      "side": "YES",
+      "category": "forex",
+      "volumeUSD": 6900,
+      "liquidityUSD": 5200,
+      "spreadPct": 2.5,
+      "keywords": [
+        "USD",
+        "CAD",
+        "Canada",
+        "tariff",
+        "Trump",
+        "dollar"
+      ],
+      "bullishWords": [
+        "strengthen",
+        "surge",
+        "rise",
+        "tariff",
+        "kuat",
+        "weak"
+      ],
+      "bearishWords": [
+        "deal",
+        "cancel",
+        "drop",
+        "lemah",
+        "cut"
+      ],
+      "analysis": {
+        "signal": "SKIP",
+        "confidence": "FILTERED",
+        "reason": "🚫 DIFILTER: volume $6.9K terlalu kecil (min $50K)",
+        "bullish": 12,
+        "bearish": 2,
+        "topNews": [
+          {
+            "title": "Iran War Over? Trump Shocks World With Huge Announcement",
+            "snippet": "live | US News LIVE | World News LIVE | Donald Trump Speech LIVE | US Breaking News LIVE | Trump On Iran Live | War End Soon? | #live ...",
+            "date": "6 hours ago"
+          },
+          {
+            "title": "Trump claims Iran wants to 'make a deal' - Al Jazeera",
+            "snippet": "US President Donald Trump claimed Tehran is seeking a deal and praised the strength of the US military.",
+            "date": "3 hours ago"
+          }
+        ],
+        "profit": {
+          "grossProfit": 0.5263157894736836,
+          "spreadCost": 0.25,
+          "netProfit": 0.2763157894736836,
+          "roi": 2.7631578947368363,
+          "payout": 1.0526315789473684
+        },
+        "filter": {
+          "filtered": true,
+          "reasons": [
+            "volume $6.9K terlalu kecil (min $50K)"
+          ]
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "scotus-sports",
+      "title": "SCOTUS accepts sports case by Jul 31?",
+      "url": "https://polymarket.com/event/scotus-accepts-sports-event-contract-case-by-july-31-2026",
+      "baseOdds": 86,
+      "side": "YES",
+      "category": "legal",
+      "volumeUSD": 925000,
+      "liquidityUSD": 10600,
+      "spreadPct": 1.5,
+      "keywords": [
+        "SCOTUS",
+        "Supreme Court",
+        "sports betting",
+        "MIAXdx",
+        "prediction market"
+      ],
+      "bullishWords": [
+        "accept",
+        "grant",
+        "agree",
+        "certiorari",
+        "schedule"
+      ],
+      "bearishWords": [
+        "deny",
+        "reject",
+        "dismiss",
+        "decline"
+      ],
+      "analysis": {
+        "signal": "BUY_YES",
+        "confidence": "MEDIUM",
+        "reason": "Odds 86% + berita bullish (0/0) — profit ~$1.48/10",
+        "bullish": 0,
+        "bearish": 0,
+        "topNews": [
+          {
+            "title": "Trending Markets Predictions & Real-Time Odds - Polymarket",
+            "snippet": "Explore 162 live Trending Markets prediction markets as of March 27, 2026. Track real-time odds and trade on The World's Largest Prediction Market™",
+            "date": ""
+          },
+          {
+            "title": "Polymarket | The World's Largest Prediction Market™",
+            "snippet": "Polymarket is the world's largest prediction market, allowing you to stay informed and profit from your knowledge by trading on future events across various ...",
+            "date": ""
+          }
+        ],
+        "profit": {
+          "grossProfit": 1.6279069767441867,
+          "spreadCost": 0.15,
+          "netProfit": 1.4779069767441868,
+          "roi": 14.779069767441868,
+          "payout": 1.1627906976744187
+        },
+        "filter": {
+          "filtered": false,
+          "reasons": []
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "board-of-peace",
+      "title": "Israel joins Board of Peace by Mar 31?",
+      "url": "https://polymarket.com/event/which-countries-will-join-the-board-of-peace-by-march-31",
+      "baseOdds": 100,
+      "side": "Israel",
+      "category": "geopolitics",
+      "volumeUSD": 3000000,
+      "liquidityUSD": 142000,
+      "spreadPct": 0.5,
+      "keywords": [
+        "Israel",
+        "Board of Peace",
+        "Gaza",
+        "ceasefire",
+        "Trump peace"
+      ],
+      "bullishWords": [
+        "join",
+        "confirm",
+        "agree",
+        "sign",
+        "peace",
+        "deal"
+      ],
+      "bearishWords": [
+        "reject",
+        "refuse",
+        "collapse",
+        "fail",
+        "withdraw"
+      ],
+      "analysis": {
+        "signal": "SKIP",
+        "confidence": "FILTERED",
+        "reason": "🚫 DIFILTER: odds 100% terlalu tinggi — profit margin < 3.0000000000000027¢/$1",
+        "bullish": 0,
+        "bearish": 0,
+        "topNews": [
+          {
+            "title": "US IRAN WAR LIVE: PUTIN JUST ISSUED HIS ... - YouTube",
+            "snippet": "Israel launched an unprecedented wave of strikes at Iran last ... US-Iran War news today, Iran US military conflict 2026, Middle East ...",
+            "date": "10 hours ago"
+          },
+          {
+            "title": "Video. Iran releases strike images from US–Israeli attacks as war ...",
+            "snippet": "Video. Iran published new images on Friday showing damage at two sites in Tehran and north west province, after overnight US–Israeli strikes ...",
+            "date": "1 day ago"
+          }
+        ],
+        "profit": {
+          "grossProfit": 0,
+          "spreadCost": 0.05,
+          "netProfit": -0.05,
+          "roi": -0.5,
+          "payout": 1
+        },
+        "filter": {
+          "filtered": true,
+          "reasons": [
+            "odds 100% terlalu tinggi — profit margin < 3.0000000000000027¢/$1"
+          ]
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "usdjpy",
+      "title": "USD/JPY hit ↑165 in 2026?",
+      "url": "https://polymarket.com/event/will-usdjpy-hit-in-2026-479",
+      "baseOdds": 56,
+      "side": "YES",
+      "category": "forex",
+      "volumeUSD": 8600,
+      "liquidityUSD": 33000,
+      "spreadPct": 3,
+      "keywords": [
+        "USD",
+        "JPY",
+        "yen",
+        "Japan",
+        "BoJ",
+        "dollar"
+      ],
+      "bullishWords": [
+        "weaken",
+        "yen falls",
+        "dollar surge",
+        "kuat"
+      ],
+      "bearishWords": [
+        "strengthen",
+        "yen rises",
+        "BoJ hike",
+        "intervensi",
+        "intervention"
+      ],
+      "analysis": {
+        "signal": "SKIP",
+        "confidence": "FILTERED",
+        "reason": "🚫 DIFILTER: volume $8.6K terlalu kecil (min $50K)",
+        "bullish": 0,
+        "bearish": 1,
+        "topNews": [
+          {
+            "title": "USD/JPY Forecast, News and Analysis (US Dollar and Japanese Yen)",
+            "snippet": "USD/JPY falls by 0.40% on Monday and trades around 158.60 at the time of writing, after dropping from the 159.60 area to an intraday low near 158.25, as the US ...",
+            "date": ""
+          },
+          {
+            "title": "USD/JPY (JPY=X) Live Rate, Chart & News - Yahoo Finance",
+            "snippet": "CHF=X USD/CHF. 0.7984 +0.54%. CAD=X USD/CAD. 1.3892 +0.25%. Recent News: JPY=X. View More · Japanese yen ...",
+            "date": ""
+          }
+        ],
+        "profit": {
+          "grossProfit": 7.857142857142856,
+          "spreadCost": 0.3,
+          "netProfit": 7.557142857142856,
+          "roi": 75.57142857142856,
+          "payout": 1.7857142857142856
+        },
+        "filter": {
+          "filtered": true,
+          "reasons": [
+            "volume $8.6K terlalu kecil (min $50K)"
+          ]
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "us-recession",
+      "title": "US Recession by end 2026?",
+      "url": "https://polymarket.com/event/us-recession-by-end-of-2026",
+      "baseOdds": 36,
+      "side": "YES",
+      "category": "economy",
+      "volumeUSD": 280000,
+      "liquidityUSD": 95000,
+      "spreadPct": 2,
+      "keywords": [
+        "recession",
+        "GDP",
+        "unemployment",
+        "Iran war",
+        "oil shock",
+        "ekonomi"
+      ],
+      "bullishWords": [
+        "recession",
+        "contract",
+        "shrink",
+        "resesi",
+        "worse",
+        "slowdown"
+      ],
+      "bearishWords": [
+        "growth",
+        "recovery",
+        "rebound",
+        "strong",
+        "tumbuh",
+        "jobs"
+      ],
+      "analysis": {
+        "signal": "BUY_NO",
+        "confidence": "LOW",
+        "reason": "Odds rendah 36% — posisi NO menarik",
+        "bullish": 1,
+        "bearish": 6,
+        "topNews": [
+          {
+            "title": "Iran War Over? Trump Shocks World With Huge Announcement",
+            "snippet": "live | US News LIVE | World News LIVE | Donald Trump Speech LIVE | US Breaking News LIVE | Trump On Iran Live | War End Soon? | #live ...",
+            "date": "6 hours ago"
+          },
+          {
+            "title": "US IRAN WAR LIVE: PUTIN JUST ISSUED HIS ... - YouTube",
+            "snippet": "Israel launched an unprecedented wave of strikes at Iran last ... US-Iran War news today, Iran US military conflict 2026, Middle East ...",
+            "date": "10 hours ago"
+          }
+        ],
+        "profit": {
+          "grossProfit": 17.77777777777778,
+          "spreadCost": 0.2,
+          "netProfit": 17.57777777777778,
+          "roi": 175.7777777777778,
+          "payout": 2.7777777777777777
+        },
+        "filter": {
+          "filtered": false,
+          "reasons": []
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "oil-reserves",
+      "title": "US crude oil reserves fall to 375M by May 1?",
+      "url": "https://polymarket.com/event/will-us-crude-oil-reserves-fall-to-by-may-1",
+      "baseOdds": 34,
+      "side": "YES",
+      "category": "commodities",
+      "volumeUSD": 235000,
+      "liquidityUSD": 77000,
+      "spreadPct": 2.5,
+      "keywords": [
+        "oil",
+        "crude",
+        "EIA",
+        "reserves",
+        "Hormuz",
+        "OPEC",
+        "minyak"
+      ],
+      "bullishWords": [
+        "fall",
+        "drop",
+        "decline",
+        "draw",
+        "turun",
+        "low"
+      ],
+      "bearishWords": [
+        "rise",
+        "build",
+        "increase",
+        "naik",
+        "high",
+        "surplus"
+      ],
+      "analysis": {
+        "signal": "BUY_NO",
+        "confidence": "LOW",
+        "reason": "Odds rendah 34% — posisi NO menarik",
+        "bullish": 4,
+        "bearish": 6,
+        "topNews": [
+          {
+            "title": "Why the coming weeks in the Iran war are pivotal for the U.S. economy",
+            "snippet": "The Iran war has already spiked oil prices, but things could get worse if the conflict drags on. In the coming weeks, a number of stopgap ...",
+            "date": "4 hours ago"
+          },
+          {
+            "title": "EIA updates its definitions and estimates of OPEC crude oil ...",
+            "snippet": "This update resulted in an increase in OPEC capacity of 0.22 million barrels per day (b/d) on average in 2024, 0.37 million b/d on average in ...",
+            "date": "Dec 19, 2025"
+          }
+        ],
+        "profit": {
+          "grossProfit": 19.41176470588235,
+          "spreadCost": 0.25,
+          "netProfit": 19.16176470588235,
+          "roi": 191.6176470588235,
+          "payout": 2.941176470588235
+        },
+        "filter": {
+          "filtered": false,
+          "reasons": []
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "inflation-2026",
+      "title": "Inflation above 3% in 2026?",
+      "url": "https://polymarket.com/event/how-high-will-inflation-get-in-2026",
+      "baseOdds": 98,
+      "side": "YES",
+      "category": "economy",
+      "volumeUSD": 316000,
+      "liquidityUSD": 166000,
+      "spreadPct": 1,
+      "keywords": [
+        "inflation",
+        "CPI",
+        "tariff",
+        "Fed",
+        "oil price",
+        "Iran"
+      ],
+      "bullishWords": [
+        "surge",
+        "rise",
+        "worsen",
+        "higher",
+        "above",
+        "naik",
+        "tinggi"
+      ],
+      "bearishWords": [
+        "fall",
+        "drop",
+        "ease",
+        "lower",
+        "cool",
+        "turun"
+      ],
+      "analysis": {
+        "signal": "SKIP",
+        "confidence": "FILTERED",
+        "reason": "🚫 DIFILTER: odds 98% terlalu tinggi — profit margin < 3.0000000000000027¢/$1",
+        "bullish": 3,
+        "bearish": 5,
+        "topNews": [
+          {
+            "title": "Iran War Over? Trump Shocks World With Huge Announcement",
+            "snippet": "live | US News LIVE | World News LIVE | Donald Trump Speech LIVE | US Breaking News LIVE | Trump On Iran Live | War End Soon? | #live ...",
+            "date": "6 hours ago"
+          },
+          {
+            "title": "Trump claims Iran wants to 'make a deal' - Al Jazeera",
+            "snippet": "US President Donald Trump claimed Tehran is seeking a deal and praised the strength of the US military.",
+            "date": "3 hours ago"
+          }
+        ],
+        "profit": {
+          "grossProfit": 0.20408163265306145,
+          "spreadCost": 0.1,
+          "netProfit": 0.10408163265306145,
+          "roi": 1.0408163265306145,
+          "payout": 1.0204081632653061
+        },
+        "filter": {
+          "filtered": true,
+          "reasons": [
+            "odds 98% terlalu tinggi — profit margin < 3.0000000000000027¢/$1"
+          ]
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    },
+    {
+      "id": "monero",
+      "title": "Monero hit $1000 in 2026?",
+      "url": "https://polymarket.com/event/will-monero-hit-1000-in-2026",
+      "baseOdds": 19,
+      "side": "YES",
+      "category": "crypto",
+      "volumeUSD": 86400,
+      "liquidityUSD": 6800,
+      "spreadPct": 4,
+      "keywords": [
+        "Monero",
+        "XMR",
+        "privacy coin",
+        "crypto"
+      ],
+      "bullishWords": [
+        "surge",
+        "pump",
+        "rally",
+        "naik",
+        "bull",
+        "moon"
+      ],
+      "bearishWords": [
+        "ban",
+        "crackdown",
+        "drop",
+        "turun",
+        "bear",
+        "SEC"
+      ],
+      "analysis": {
+        "signal": "SKIP",
+        "confidence": "LOW",
+        "reason": "Odds rendah 19% — skip dulu",
+        "bullish": 0,
+        "bearish": 0,
+        "topNews": [
+          {
+            "title": "Popular Predictions & Real-Time Odds - Polymarket",
+            "snippet": "Explore thousands of live predictions with real-time odds on politics, sports, crypto, world events, and more. Track or trade on outcomes on The World's ...",
+            "date": ""
+          },
+          {
+            "title": "Crypto Predictions & Real-Time Odds - Polymarket",
+            "snippet": "Explore 5412 live Crypto prediction markets as of March 28, 2026. Track real-time odds and trade on The World's Largest Prediction Market™",
+            "date": ""
+          }
+        ],
+        "profit": {
+          "grossProfit": 42.631578947368425,
+          "spreadCost": 0.4,
+          "netProfit": 42.231578947368426,
+          "roi": 422.3157894736842,
+          "payout": 5.2631578947368425
+        },
+        "filter": {
+          "filtered": false,
+          "reasons": []
+        }
+      },
+      "scanCount": 17,
+      "scannedAt": "2026-03-29T06:49:49.285Z"
+    }
+  ]
+}
